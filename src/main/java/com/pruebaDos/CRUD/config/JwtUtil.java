@@ -20,12 +20,10 @@ public class JwtUtil {
     @Value("${jwt.expiration}")
     private Long expiration;
 
-    // Generar clave segura desde el secret
     private Key getSigningKey() {
         return Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
     }
 
-    // Generar token JWT
     public String generateToken(String email) {
         Date now = new Date();
         Date expiryDate = new Date(now.getTime() + expiration);
@@ -38,7 +36,6 @@ public class JwtUtil {
                 .compact();
     }
 
-    // Extraer email del token
     public String getEmailFromToken(String token) {
         Claims claims = Jwts.parserBuilder()
                 .setSigningKey(getSigningKey())
@@ -49,7 +46,6 @@ public class JwtUtil {
         return claims.getSubject();
     }
 
-    // Validar si el token es válido
     public boolean validateToken(String token) {
         try {
             Jwts.parserBuilder()

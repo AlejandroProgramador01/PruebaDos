@@ -62,10 +62,8 @@ public class UserServiceImpl implements UserService {
             throw new InvalidCredentialsException("Contraseña incorrecta");
         }
 
-        // Generar token JWT
         String token = jwtUtil.generateToken(userModel.getEmail());
 
-        // Crear respuesta con username y token
         UserLoginResponseDTO response = new UserLoginResponseDTO();
         response.setUsername(userModel.getUsername());
         response.setToken(token);

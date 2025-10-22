@@ -25,35 +25,27 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                                     HttpServletResponse response,
                                     FilterChain filterChain) throws ServletException, IOException {
 
-        // Obtener el header Authorization
         String authHeader = request.getHeader("Authorization");
 
         if (authHeader != null && authHeader.startsWith("Bearer ")) {
-            // Extraer el token (quitar "Bearer ")
             String token = authHeader.substring(7);
 
             try {
-                // Validar el token
                 if (jwtUtil.validateToken(token)) {
-                    // Extraer email del token
                     String email = jwtUtil.getEmailFromToken(token);
 
-                    // Crear autenticación
                     UsernamePasswordAuthenticationToken authentication =
                             new UsernamePasswordAuthenticationToken(email, null, new ArrayList<>());
 
                     authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
 
-                    // Establecer la autenticación en el contexto de seguridad
                     SecurityContextHolder.getContext().setAuthentication(authentication);
                 }
             } catch (Exception e) {
-                // Token inválido o expirado
                 System.out.println("Token inválido: " + e.getMessage());
             }
         }
 
-        // Continuar con el siguiente filtro
         filterChain.doFilter(request, response);
     }
 }

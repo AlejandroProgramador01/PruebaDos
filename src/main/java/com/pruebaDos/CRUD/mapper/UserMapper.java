@@ -11,5 +11,4 @@ public interface UserMapper {
     UserRegisterResponseDTO mapToRegisterDTO(UserModel model);
     UserProfileResponseDTO mapToProfileDTO(UserModel model);
     UserUpdateResponseDTO mapToUpdateDTO(UserModel model);
-    UserLoginResponseDTO mapToLoginDTO(UserModel model);
 }
