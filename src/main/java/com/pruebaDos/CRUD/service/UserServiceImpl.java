@@ -1,5 +1,6 @@
 package com.pruebaDos.CRUD.service;
 
+import com.pruebaDos.CRUD.config.JwtUtil;
 import com.pruebaDos.CRUD.dto.*;
 import com.pruebaDos.CRUD.exception.DuplicateEmailException;
 import com.pruebaDos.CRUD.exception.InvalidCredentialsException;
@@ -19,6 +20,7 @@ public class UserServiceImpl implements UserService {
     private final UserMapper userMapper;
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final JwtUtil jwtUtil;
 
     @Override
     @Transactional
@@ -60,7 +62,15 @@ public class UserServiceImpl implements UserService {
             throw new InvalidCredentialsException("Contraseña incorrecta");
         }
 
-        return userMapper.mapToLoginDTO(userModel);
+        // Generar token JWT
+        String token = jwtUtil.generateToken(userModel.getEmail());
+
+        // Crear respuesta con username y token
+        UserLoginResponseDTO response = new UserLoginResponseDTO();
+        response.setUsername(userModel.getUsername());
+        response.setToken(token);
+
+        return response;
     }
 
     @Override
